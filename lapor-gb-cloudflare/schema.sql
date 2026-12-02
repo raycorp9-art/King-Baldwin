@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS tx (
+  id      TEXT PRIMARY KEY,
+  type    TEXT NOT NULL,
+  date    TEXT NOT NULL,
+  ts      INTEGER NOT NULL,
+  amount  INTEGER NOT NULL DEFAULT 0,
+  sent    INTEGER NOT NULL DEFAULT 0,
+  data    TEXT NOT NULL,
+  updated INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_tx_date ON tx(date);

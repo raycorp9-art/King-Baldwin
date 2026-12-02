@@ -1,0 +1,14 @@
+name = "lapor-gb"
+main = "build/index.js"
+compatibility_date = "2024-11-01"
+
+[build]
+command = "cargo install -q \"worker-build@^0.9\" && worker-build --release"
+
+[assets]
+directory = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lapor-gb-db"
+database_id = "9f935ed9-aa61-4040-b8c3-4066a0867031"
