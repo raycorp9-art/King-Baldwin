@@ -17,27 +17,19 @@ rustup target add wasm32-unknown-unknown
 ## Pengembangan lokal
 
 ```sh
-npm install --save-dev wrangler
-npx wrangler login
-```
-
-Buat database D1 jika belum ada:
-
-```sh
-npx wrangler d1 create lapor-gb-db
-```
-
-Salin `database_id` dari output ke `wrangler.toml`, lalu siapkan tabel:
-
-```sh
-npx wrangler d1 execute lapor-gb-db --local --file=schema.sql
-npx wrangler d1 execute lapor-gb-db --remote --file=schema.sql
+npm ci
 ```
 
 Buat file `.dev.vars` yang diabaikan Git untuk secret lokal:
 
 ```env
 APP_KEY="replace-with-a-local-development-key"
+```
+
+Siapkan skema D1 lokal:
+
+```sh
+npx wrangler d1 execute lapor-gb-db --local --file=schema.sql
 ```
 
 Jalankan Worker dan frontend secara lokal. Wrangler memakai D1 lokal untuk pengembangan:
@@ -55,9 +47,12 @@ cargo test
 
 ## Deploy
 
-Atur kunci aplikasi sebagai secret, kemudian deploy:
+Login ke Cloudflare. Jika database belum ada, buat database D1 lalu salin `database_id` ke `wrangler.toml`. Terapkan skema remote, atur kunci aplikasi sebagai secret, kemudian deploy:
 
 ```sh
+npx wrangler login
+npx wrangler d1 create lapor-gb-db
+npx wrangler d1 execute lapor-gb-db --remote --file=schema.sql
 npx wrangler secret put APP_KEY
 npx wrangler deploy
 ```

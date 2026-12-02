@@ -3,7 +3,7 @@ main = "build/index.js"
 compatibility_date = "2024-11-01"
 
 [build]
-command = "cargo install -q \"worker-build@^0.9\" && worker-build --release"
+command = "cargo install --root .wrangler/worker-build -q \"worker-build@^0.9\" && .wrangler/worker-build/bin/worker-build --release"
 
 [assets]
 directory = "./public"
